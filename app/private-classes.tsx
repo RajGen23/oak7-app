@@ -3,7 +3,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Text, Text
 import { Image } from "expo-image";
 
 // "1-1 class" studio photo, used until the studio sets its own image in Admin.
-const PRIVATE_IMG = require("../assets/images/studio/private-banner.jpg");
+const PRIVATE_IMG = require("../assets/images/studio/private-hero.jpg");
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -515,7 +515,7 @@ const styles = themedStyles((colors) => ({
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: 20, paddingBottom: 12 },
   back: { width: 40 },
   title: { fontFamily: font.family, fontSize: 18, fontWeight: "700", color: colors.text },
-  hero: { width: "100%", height: 170, borderRadius: radius.lg },
+  hero: { width: "100%", aspectRatio: 1.35, borderRadius: radius.lg },
   card: { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 8 },
   heading: { fontFamily: font.serif, fontSize: 22, color: colors.heading },
   body: { fontFamily: font.family, fontSize: 13.5, lineHeight: 20, color: colors.sub },
