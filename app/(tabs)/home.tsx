@@ -17,7 +17,7 @@ import { CommunityPost } from "@/src/components/community/PostCard";
 import { useCharacterArt } from "@/src/hooks/useCharacterArt";
 
 // Studio photos bundled with the app ("1-1 class" and "Weekly goal" from the OAK7 shoot).
-const PRIVATE_IMG = require("../../assets/images/studio/private.jpg");
+const PRIVATE_IMG = require("../../assets/images/studio/private-banner.jpg");
 
 type HomeData = {
   greeting_name: string;
@@ -142,8 +142,8 @@ export default function Home() {
                     contentPosition="right"
                   />
                   <LinearGradient
-                    colors={[colors.card, colors.card, "rgba(255,255,255,0)"]}
-                    locations={[0, 0.38, 0.85]}
+                    colors={[colors.card, "rgba(255,255,255,0.55)", "rgba(255,255,255,0)"]}
+                    locations={[0, 0.32, 0.62]}
                     start={{ x: 0, y: 0.5 }}
                     end={{ x: 1, y: 0.5 }}
                     style={StyleSheet.absoluteFill}

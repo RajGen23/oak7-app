@@ -3,7 +3,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Text, Text
 import { Image } from "expo-image";
 
 // "1-1 class" studio photo, used until the studio sets its own image in Admin.
-const PRIVATE_IMG = require("../assets/images/studio/private.jpg");
+const PRIVATE_IMG = require("../assets/images/studio/private-banner.jpg");
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
