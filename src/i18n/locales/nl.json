@@ -378,7 +378,10 @@
     "freePlan": "Gratis toegang",
     "promoOneMonth": "1 maand",
     "promoOneYear": "1 jaar",
-    "promoFreeForever": "Voor altijd gratis toegang 🎁"
+    "promoFreeForever": "Voor altijd gratis toegang 🎁",
+    "morning": "Ochtendflow",
+    "morningFlowIntro": "Zachte flows om je lichaam wakker te maken en rustig aan de dag te beginnen.",
+    "noMorningYet": "Ochtendflow-sessies komen binnenkort."
   },
   "ob": {
     "step": "Stap",

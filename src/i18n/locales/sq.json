@@ -378,7 +378,10 @@
     "freePlan": "Akses falas",
     "promoOneMonth": "1 muaj",
     "promoOneYear": "1 vit",
-    "promoFreeForever": "Akses falas përgjithmonë 🎁"
+    "promoFreeForever": "Akses falas përgjithmonë 🎁",
+    "morning": "Rrjedha e Mëngjesit",
+    "morningFlowIntro": "Rrjedha të buta për të zgjuar trupin dhe për ta nisur ditën me qetësi.",
+    "noMorningYet": "Seancat e Rrjedhës së Mëngjesit vijnë së shpejti."
   },
   "ob": {
     "step": "Hapi",

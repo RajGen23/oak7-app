@@ -11,6 +11,8 @@ type Program = {
   image: string;
   video_url: string;
   order?: number;
+  category?: string;
+  is_quick?: boolean;
 };
 
 export default function AdminPrograms() {
@@ -30,6 +32,7 @@ export default function AdminPrograms() {
         video_url_fr: "",
         video_url_sq: "",
         order: 0,
+        category: "",
       }}
       fields={[
         { key: "title", label: "Title", type: "multilingual", placeholder: "Program title" },
@@ -43,6 +46,16 @@ export default function AdminPrograms() {
             { value: "beginner", label: "Beginner" },
             { value: "intermediate", label: "Intermediate" },
             { value: "advanced", label: "Advanced" },
+          ],
+        },
+        {
+          key: "category",
+          label: "Category",
+          type: "select",
+          options: [
+            { value: "", label: "Program video (courses)" },
+            { value: "quick", label: "Quick Training" },
+            { value: "morning_flow", label: "Morning Flow" },
           ],
         },
         { key: "image", label: "Thumbnail Image", type: "media" },
@@ -63,6 +76,16 @@ export default function AdminPrograms() {
         { key: "title", label: "Title", render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.text }}>{r.title?.en || "—"}</Text> },
         { key: "duration", label: "Duration", width: 100, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.text }}>{r.duration} min</Text> },
         { key: "difficulty", label: "Difficulty", width: 130, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.text, textTransform: "capitalize" }}>{r.difficulty}</Text> },
+        {
+          key: "category",
+          label: "Category",
+          width: 130,
+          render: (r) => (
+            <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.sub }}>
+              {r.category === "morning_flow" ? "Morning Flow" : r.category === "quick" || r.is_quick ? "Quick Training" : "Program"}
+            </Text>
+          ),
+        },
         { key: "order", label: "Order", width: 80, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.sub }}>{r.order ?? "—"}</Text> },
       ]}
     />

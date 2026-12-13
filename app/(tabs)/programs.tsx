@@ -8,6 +8,7 @@ const LEVEL_IMG: Record<string, number> = {
   intermediate: require("../../assets/images/studio/intermediate-banner.jpg"),
   advanced: require("../../assets/images/studio/advanced-banner.jpg"),
   quick: require("../../assets/images/studio/quick-banner.jpg"),
+  morning: require("../../assets/images/studio/morning-banner.jpg"),
 };
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -19,7 +20,7 @@ import PremiumLock from "@/src/components/PremiumLock";
 import { colors, radius, font, themedStyles } from "@/src/theme";
 
 type CourseLevel = "beginner" | "intermediate" | "advanced";
-type Tab = CourseLevel | "quick";
+type Tab = CourseLevel | "quick" | "morning";
 
 type CourseSummary = {
   id: string;
@@ -68,6 +69,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "intermediate", label: "Intermediate" },
   { key: "advanced", label: "Advanced" },
   { key: "quick", label: "Quick Training" },
+  { key: "morning", label: "Morning Flow" },
 ];
 
 export default function Programs() {
@@ -78,18 +80,21 @@ export default function Programs() {
   const [courses, setCourses] = useState<CourseSummary[]>([]);
   const [detail, setDetail] = useState<Record<string, CourseDetail | null>>({});
   const [quick, setQuick] = useState<QuickWorkout[] | null>(null);
+  const [morning, setMorning] = useState<QuickWorkout[] | null>(null);
   const [loading, setLoading] = useState(true);
   const { locked: premiumLocked } = useAccess();
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [cs, qs] = await Promise.all([
+      const [cs, qs, ms] = await Promise.all([
         get("/courses").catch(() => []),
         get("/programs?is_quick=true").catch(() => []),
+        get("/programs?category=morning_flow").catch(() => []),
       ]);
       setCourses(cs || []);
       setQuick(qs || []);
+      setMorning(ms || []);
       const withVideos = (cs || []).filter((c: CourseSummary) => !c.is_empty);
       const details: Record<string, CourseDetail | null> = {};
       await Promise.all(
@@ -146,6 +151,15 @@ export default function Programs() {
         </View>
       ) : tab === "quick" ? (
         <QuickTrainingList quick={quick || []} router={router} pick={pick} t={t} premiumLocked={premiumLocked} />
+      ) : tab === "morning" ? (
+        <QuickTrainingList
+          quick={morning || []}
+          router={router}
+          pick={pick}
+          t={t}
+          premiumLocked={premiumLocked}
+          variant="morning"
+        />
       ) : (
         <CourseView course={currentCourse} detail={currentDetail} router={router} pick={pick} t={t} premiumLocked={premiumLocked} />
       )}
@@ -357,7 +371,9 @@ function QuickTrainingList({
   pick,
   t,
   premiumLocked,
+  variant = "quick",
 }: {
+  variant?: "quick" | "morning";
   quick: QuickWorkout[];
   router: ReturnType<typeof useRouter>;
   pick: (o: Record<string, string>) => string;
@@ -372,17 +388,17 @@ function QuickTrainingList({
       ListHeaderComponent={
         <View style={{ marginBottom: 6 }}>
           <ProgramBanner
-            image={LEVEL_IMG.quick}
-            badge={t("quick")}
-            title={t("quick")}
-            subtitle={t("quickTrainingIntro")}
-            testID="program-banner-quick"
+            image={LEVEL_IMG[variant]}
+            badge={t(variant)}
+            title={t(variant)}
+            subtitle={t(variant === "morning" ? "morningFlowIntro" : "quickTrainingIntro")}
+            testID={`program-banner-${variant}`}
           />
         </View>
       }
       ListEmptyComponent={
         <View style={{ padding: 40 }}>
-          <Text style={styles.empty}>{t("noQuickYet")}</Text>
+          <Text style={styles.empty}>{t(variant === "morning" ? "noMorningYet" : "noQuickYet")}</Text>
         </View>
       }
       renderItem={({ item }) => {

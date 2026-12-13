@@ -378,7 +378,10 @@
     "freePlan": "Accès gratuit",
     "promoOneMonth": "1 mois",
     "promoOneYear": "1 an",
-    "promoFreeForever": "Accès gratuit à vie 🎁"
+    "promoFreeForever": "Accès gratuit à vie 🎁",
+    "morning": "Flow du Matin",
+    "morningFlowIntro": "Des flows doux pour réveiller ton corps et commencer la journée sereinement.",
+    "noMorningYet": "Les séances Flow du Matin arrivent bientôt."
   },
   "ob": {
     "step": "Étape",

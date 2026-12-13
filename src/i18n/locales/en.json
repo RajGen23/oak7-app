@@ -378,7 +378,10 @@
     "freePlan": "Free access",
     "promoOneMonth": "1 month",
     "promoOneYear": "1 year",
-    "promoFreeForever": "Free access forever 🎁"
+    "promoFreeForever": "Free access forever 🎁",
+    "morning": "Morning Flow",
+    "morningFlowIntro": "Gentle flows to wake up your body and start the day calm.",
+    "noMorningYet": "Morning Flow sessions are coming soon."
   },
   "ob": {
     "step": "Step",

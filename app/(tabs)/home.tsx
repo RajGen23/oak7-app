@@ -123,34 +123,16 @@ export default function Home() {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 28 }}
         >
-          {/* Weekly Goal + Flower Streak — side by side */}
+          {/* Weekly Goal (full width) + Flower Streak */}
           <View style={styles.topRow}>
+            {male ? (
             <View style={styles.goalCard} testID="weekly-goal-card">
-              {male ? (
-                <Image
-                  source={img("homeGoal")}
-                  style={styles.goalPhoto}
-                  contentFit="contain"
-                  contentPosition="bottom right"
-                />
-              ) : (
-                <>
-                  <Image
-                    source={img("homeGoal")}
-                    style={StyleSheet.absoluteFill}
-                    contentFit="cover"
-                    contentPosition="right"
-                  />
-                  <LinearGradient
-                    colors={[colors.card, "rgba(255,255,255,0.55)", "rgba(255,255,255,0)"]}
-                    locations={[0, 0.32, 0.62]}
-                    start={{ x: 0, y: 0.5 }}
-                    end={{ x: 1, y: 0.5 }}
-                    style={StyleSheet.absoluteFill}
-                    pointerEvents="none"
-                  />
-                </>
-              )}
+              <Image
+                source={img("homeGoal")}
+                style={styles.goalPhoto}
+                contentFit="contain"
+                contentPosition="bottom right"
+              />
               <Text style={styles.cardLabel}>{t("weeklyGoal")}</Text>
               <View style={styles.goalTextCol}>
                 <Text style={styles.goalValue}>
@@ -166,6 +148,38 @@ export default function Home() {
                 {goalPct >= 100 ? t("goalReached") : t("almostThere")}
               </Text>
             </View>
+            ) : (
+            <View style={[styles.goalCard, styles.goalCardWide]} testID="weekly-goal-card">
+              <Image
+                source={img("homeGoal")}
+                style={StyleSheet.absoluteFill}
+                contentFit="cover"
+                contentPosition="center"
+              />
+              <LinearGradient
+                colors={["rgba(255,255,255,0.6)", "rgba(255,255,255,0.2)", "rgba(255,255,255,0)"]}
+                locations={[0, 0.35, 0.6]}
+                start={{ x: 1, y: 0 }}
+                end={{ x: 0.1, y: 0.9 }}
+                style={StyleSheet.absoluteFill}
+                pointerEvents="none"
+              />
+              <View style={styles.goalWideText}>
+                <Text style={styles.cardLabel}>{t("weeklyGoal")}</Text>
+                <Text style={styles.goalValue}>
+                  {data.weekly_goal.completed}
+                  <Text style={styles.goalTarget}> / {data.weekly_goal.target}</Text>
+                </Text>
+                <Text style={styles.goalUnit}>{t("workouts")}</Text>
+                <View style={[styles.goalBarBg, { marginTop: 10 }]}>
+                  <View style={[styles.goalBarFill, { width: `${goalPct}%` }]} />
+                </View>
+                <Text style={styles.goalCaption} numberOfLines={1}>
+                  {goalPct >= 100 ? t("goalReached") : t("almostThere")}
+                </Text>
+              </View>
+            </View>
+            )}
 
             <Pressable
               testID="home-flower-streak"
@@ -352,7 +366,7 @@ const styles = themedStyles((colors) => ({
   loading: { flex: 1, alignItems: "center", justifyContent: "center" },
 
   // Top row — Weekly Goal & Flower Streak
-  topRow: { flexDirection: "row", gap: 12 },
+  topRow: { gap: 12 },
   cardLabel: {
     fontFamily: font.family,
     fontSize: 9.5,
@@ -370,6 +384,8 @@ const styles = themedStyles((colors) => ({
     padding: 14,
     overflow: "hidden",
   },
+  goalCardWide: { height: 215, padding: 16 },
+  goalWideText: { width: "44%", alignSelf: "flex-end" },
   goalValue: { fontFamily: font.serif, fontSize: 30, color: colors.heading, marginTop: 8 },
   goalTarget: { fontFamily: font.serif, fontSize: 17, color: colors.sub },
   goalUnit: { fontFamily: font.family, fontSize: 11, color: colors.sub, marginTop: 1 },
