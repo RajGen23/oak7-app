@@ -16,6 +16,7 @@ const NAV = [
   { key: "users", label: "Users", icon: "users" as const, path: "/admin/users" },
   { key: "orders", label: "Orders", icon: "package" as const, path: "/admin/orders" },
   { key: "discount-codes", label: "Discount codes", icon: "tag" as const, path: "/admin/discount-codes" },
+  { key: "app-photos", label: "App photos", icon: "camera" as const, path: "/admin/app-photos" },
   { key: "character-art", label: "Character art", icon: "image" as const, path: "/admin/character-art" },
   { key: "settings", label: "Settings", icon: "settings" as const, path: "/admin/settings" },
 ];

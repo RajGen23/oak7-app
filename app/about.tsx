@@ -9,7 +9,7 @@ import { colors, radius, font, themedStyles } from "@/src/theme";
 import Oak7Text from "@/src/components/Oak7Text";
 
 // "About Donika" photo from the OAK7 studio shoot, bundled with the app.
-const PORTRAIT = require("../assets/images/studio/donika-hero.jpg");
+import { useAppPhotos } from "@/src/hooks/useAppPhotos";
 
 const PARAGRAPHS = [
   "My journey into wellness didn't begin with Pilates. It began with understanding people.",
@@ -43,6 +43,7 @@ const CREDENTIALS = [
 
 export default function AboutScreen() {
   const router = useRouter();
+  const { photo } = useAppPhotos();
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
 
@@ -58,7 +59,7 @@ export default function AboutScreen() {
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
         <View style={styles.hero}>
-          <Image source={PORTRAIT} style={styles.heroImg} contentFit="cover" contentPosition="top" />
+          <Image source={photo("about")} style={styles.heroImg} contentFit="cover" contentPosition="top" />
           <View style={styles.heroText}>
             <Oak7Text style={styles.heroKicker}>OAK7 PILATES STUDIO</Oak7Text>
             <Text style={styles.heroTitle}>{"Hi, I'm Donika 🤍"}</Text>

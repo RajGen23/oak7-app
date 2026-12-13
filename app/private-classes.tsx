@@ -3,7 +3,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Text, Text
 import { Image } from "expo-image";
 
 // "1-1 class" studio photo, used until the studio sets its own image in Admin.
-const PRIVATE_IMG = require("../assets/images/studio/private-hero.jpg");
+import { useAppPhotos } from "@/src/hooks/useAppPhotos";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -78,6 +78,7 @@ const STATE_LABEL: Record<string, string> = {
 
 export default function PrivateClasses() {
   const router = useRouter();
+  const { photo, photos } = useAppPhotos();
   const insets = useSafeAreaInsets();
   const { pick, t } = useI18n();
   const { showToast } = useToast();
@@ -227,7 +228,7 @@ export default function PrivateClasses() {
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 16 }}>
-        <Image source={data.image ? { uri: data.image } : PRIVATE_IMG} style={styles.hero} contentFit="cover" contentPosition="top" />
+        <Image source={!photos.privateHero && data.image ? { uri: data.image } : photo("privateHero")} style={styles.hero} contentFit="cover" contentPosition="top" />
 
         <View style={styles.card}>
           <Text style={styles.heading}>{pick(data.title)}</Text>

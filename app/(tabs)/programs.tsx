@@ -1,15 +1,10 @@
 import React, { useCallback, useMemo, useState } from "react";
+import { useAppPhotos } from "@/src/hooks/useAppPhotos";
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 
 // Program photos from the OAK7 studio shoot ("Beginner", "Intermediate", "Advanced", plus Quick Training).
-const LEVEL_IMG: Record<string, number> = {
-  beginner: require("../../assets/images/studio/beginner-banner.jpg"),
-  intermediate: require("../../assets/images/studio/intermediate-banner.jpg"),
-  advanced: require("../../assets/images/studio/advanced-banner.jpg"),
-  quick: require("../../assets/images/studio/quick-banner.jpg"),
-  morning: require("../../assets/images/studio/morning-banner.jpg"),
-};
+
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
@@ -183,6 +178,7 @@ function CourseView({
   premiumLocked: boolean;
 }) {
   const [collapsed, setCollapsed] = useState<Record<number, boolean>>({});
+  const { photo } = useAppPhotos();
 
   if (!course) return <View style={styles.loading}><Text style={styles.empty}>{t("noCourseYet")}</Text></View>;
 
@@ -190,7 +186,7 @@ function CourseView({
     return (
       <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 28 }}>
         <ProgramBanner
-          image={LEVEL_IMG[course.level]}
+          image={photo(course.level)}
           badge={t(course.level)}
           title={pick(course.name)}
           subtitle={t("courseComingSoon")}
@@ -211,7 +207,7 @@ function CourseView({
     <ScrollView contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 28 }}>
       {/* Program banner — same look as the 1-to-1 banner on Home */}
       <ProgramBanner
-        image={LEVEL_IMG[course.level]}
+        image={photo(course.level)}
         badge={t(course.level)}
         title={pick(course.name)}
         subtitle={`${course.completed_videos} ${t("of")} ${course.total_videos} ${t("completedLower")}`}
@@ -380,6 +376,7 @@ function QuickTrainingList({
   t: (k: string) => string;
   premiumLocked: boolean;
 }) {
+  const { photo } = useAppPhotos();
   return (
     <FlatList
       data={quick}
@@ -388,7 +385,7 @@ function QuickTrainingList({
       ListHeaderComponent={
         <View style={{ marginBottom: 6 }}>
           <ProgramBanner
-            image={LEVEL_IMG[variant]}
+            image={photo(variant)}
             badge={t(variant)}
             title={t(variant)}
             subtitle={t(variant === "morning" ? "morningFlowIntro" : "quickTrainingIntro")}

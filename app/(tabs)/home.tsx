@@ -15,9 +15,9 @@ import WhiteFlower from "@/src/components/WhiteFlower";
 import HomePostCard, { HOME_CARD_WIDTH } from "@/src/components/community/HomePostCard";
 import { CommunityPost } from "@/src/components/community/PostCard";
 import { useCharacterArt } from "@/src/hooks/useCharacterArt";
+import { useAppPhotos } from "@/src/hooks/useAppPhotos";
 
 // Studio photos bundled with the app ("1-1 class" and "Weekly goal" from the OAK7 shoot).
-const PRIVATE_IMG = require("../../assets/images/studio/private-banner.jpg");
 
 type HomeData = {
   greeting_name: string;
@@ -44,6 +44,7 @@ export default function Home() {
   const { t, pick } = useI18n();
   const male = isMaleTheme();
   const img = useCharacterArt(male ? "male" : "female");
+  const { photo, photos } = useAppPhotos();
   const [data, setData] = useState<HomeData | null>(null);
   const [streakDays, setStreakDays] = useState<number>(0);
   const [priv, setPriv] = useState<PrivateInfo | null>(null);
@@ -277,7 +278,7 @@ export default function Home() {
             style={styles.privCard}
             onPress={() => router.push("/private-classes")}
           >
-            <Image source={priv?.image ? { uri: priv.image } : PRIVATE_IMG} style={styles.privImg} contentFit="cover" contentPosition="top" />
+            <Image source={!photos.privateBanner && priv?.image ? { uri: priv.image } : photo("privateBanner")} style={styles.privImg} contentFit="cover" contentPosition="top" />
             <View style={styles.privOverlay} />
             <View style={styles.privBadge}>
               <Feather name="video" size={11} color={colors.text} />
