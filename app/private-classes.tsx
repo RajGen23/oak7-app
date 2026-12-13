@@ -227,7 +227,7 @@ export default function PrivateClasses() {
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 16 }}>
-        <Image source={data.image ? { uri: data.image } : PRIVATE_IMG} style={styles.hero} contentFit="cover" />
+        <Image source={data.image ? { uri: data.image } : PRIVATE_IMG} style={styles.hero} contentFit="cover" contentPosition="top" />
 
         <View style={styles.card}>
           <Text style={styles.heading}>{pick(data.title)}</Text>

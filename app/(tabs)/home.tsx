@@ -263,7 +263,7 @@ export default function Home() {
             style={styles.privCard}
             onPress={() => router.push("/private-classes")}
           >
-            <Image source={priv?.image ? { uri: priv.image } : PRIVATE_IMG} style={styles.privImg} contentFit="cover" />
+            <Image source={priv?.image ? { uri: priv.image } : PRIVATE_IMG} style={styles.privImg} contentFit="cover" contentPosition="top" />
             <View style={styles.privOverlay} />
             <View style={styles.privBadge}>
               <Feather name="video" size={11} color={colors.text} />
