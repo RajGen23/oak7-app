@@ -1,0 +1,24 @@
+# Build the iOS app on EAS and send it to TestFlight (internal + external testers).
+# Run it from this folder with:  npx eas-cli workflow:run testflight.yml
+# Group names must match the groups you created in App Store Connect > TestFlight.
+name: iOS build to TestFlight
+
+jobs:
+  build_ios:
+    name: Build iOS
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  testflight:
+    name: Share with TestFlight testers
+    needs: [build_ios]
+    type: testflight
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      internal_groups: ['OAK7 Team']
+      external_groups: ['External Testers']
+      # submits the build for Apple's Beta App Review (needed for external testers)
+      submit_beta_review: true
+      changelog: "OAK7 Pilates Studio beta: workouts, programs, nutrition, shop, 1-to-1 classes and community."
