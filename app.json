@@ -22,7 +22,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#FDF3F2"
+        "backgroundColor": "#CD7B7C"
       },
       "edgeToEdgeEnabled": true,
       "permissions": [
@@ -44,7 +44,7 @@
           "image": "./assets/images/splash-image.png",
           "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#FDF3F2"
+          "backgroundColor": "#CD7B7C"
         }
       ],
       "expo-video",
