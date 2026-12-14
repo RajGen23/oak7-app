@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import { useAuth } from "@/src/context/AuthContext";
 import Oak7Text, { Oak7Mark } from "@/src/components/Oak7Text";
-import { FloatingBlob } from "@/src/components/admin/dashboard/Motion";
 import { colors, radius, font, themedStyles } from "@/src/theme";
+
+const BRAND_PHOTO = require("../assets/images/studio/admin-login.jpg");
+const LOGO_LIGHT = require("../assets/images/oak7-wordmark-light.png");
 
 /** Dedicated OAK7 studio admin sign-in — separate from the member login. */
 export default function AdminLogin() {
@@ -46,19 +49,24 @@ export default function AdminLogin() {
   return (
     <View style={[styles.root, wide && styles.rootWide]} testID="admin-login-screen">
       {wide && (
-        <LinearGradient colors={[colors.primary, colors.taupe]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.brandPanel}>
-          <FloatingBlob size={320} color="rgba(255,255,255,0.10)" style={{ top: -90, left: -80 }} />
-          <FloatingBlob size={200} color="rgba(255,255,255,0.12)" style={{ bottom: 40, right: -60 }} delay={1000} />
-          <FloatingBlob size={90} color="rgba(255,255,255,0.14)" style={{ top: "45%", right: "30%" }} delay={2000} />
-          <Animated.View entering={FadeInUp.duration(700)}>
-            <Oak7Mark size={44} style={styles.brandMark} />
-            <Text style={styles.brandStudio}>PILATES STUDIO</Text>
+        <View style={styles.brandPanel} testID="admin-login-brand">
+          <Image source={BRAND_PHOTO} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" />
+          {/* rose wash: darker at the top for the logo, deep rose at the bottom for the words */}
+          <LinearGradient
+            colors={["rgba(120,64,68,0.55)", "rgba(205,123,124,0.10)", "rgba(205,123,124,0.30)", "rgba(150,78,82,0.94)"]}
+            locations={[0, 0.24, 0.55, 1]}
+            style={StyleSheet.absoluteFill}
+            pointerEvents="none"
+          />
+          <Animated.View entering={FadeInUp.duration(700)} style={styles.brandTop}>
+            <Image source={LOGO_LIGHT} style={styles.brandLogo} contentFit="contain" accessibilityLabel="OAK7 Pilates Studio" />
           </Animated.View>
-          <Animated.View entering={FadeInUp.delay(200).duration(700)} style={{ marginTop: 40 }}>
+          <Animated.View entering={FadeInUp.delay(200).duration(700)} style={styles.brandBottom}>
+            <View style={styles.brandRule} />
             <Text style={styles.brandHeadline}>Your studio,{"\n"}beautifully managed.</Text>
             <Text style={styles.brandBody}>Programs, members, classes, shop and payments — all in one calm place.</Text>
           </Animated.View>
-        </LinearGradient>
+        </View>
       )}
 
       <View style={styles.formSide}>
@@ -137,10 +145,12 @@ export default function AdminLogin() {
 const styles = themedStyles((colors) => ({
   root: { flex: 1, backgroundColor: colors.surface },
   rootWide: { flexDirection: "row" },
-  brandPanel: { flex: 1, padding: 56, justifyContent: "center", overflow: "hidden" },
-  brandMark: { color: "#FFFFFF" },
-  brandStudio: { fontFamily: font.family, color: "rgba(255,255,255,0.85)", fontSize: 12, letterSpacing: 3, marginTop: 6, fontWeight: "700" },
-  brandHeadline: { fontFamily: font.serif, color: "#FFFFFF", fontSize: 40, lineHeight: 48 },
+  brandPanel: { flex: 1, padding: 56, justifyContent: "space-between", overflow: "hidden", backgroundColor: colors.primary },
+  brandTop: { zIndex: 1 },
+  brandLogo: { width: 168, height: 168 / 2.46 },
+  brandBottom: { zIndex: 1, maxWidth: 520 },
+  brandRule: { width: 44, height: 2, backgroundColor: "rgba(255,255,255,0.8)", marginBottom: 22 },
+  brandHeadline: { fontFamily: font.serif, color: "#FFFFFF", fontSize: 44, lineHeight: 52, textShadow: "0px 2px 18px rgba(90,40,44,0.35)" },
   brandBody: { fontFamily: font.family, color: "rgba(255,255,255,0.88)", fontSize: 15, marginTop: 14, maxWidth: 380, lineHeight: 22 },
   formSide: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
   card: {
