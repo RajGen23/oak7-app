@@ -381,7 +381,13 @@
     "promoFreeForever": "Für immer gratis 🎁",
     "morning": "Morning Flow",
     "morningFlowIntro": "Sanfte Flows, die deinen Körper wecken und dich ruhig in den Tag starten lassen.",
-    "noMorningYet": "Morning-Flow-Einheiten kommen bald."
+    "noMorningYet": "Morning-Flow-Einheiten kommen bald.",
+    "outOfStock": "Nicht vorrätig",
+    "notifyMe": "Benachrichtigen",
+    "notifyIntro": "Dieser Artikel ist im Moment nicht vorrätig. Hinterlassen Sie Ihre E-Mail und wir melden uns, sobald er wieder da ist.",
+    "notifySaved": "Erledigt — wir schreiben an {email}, sobald er wieder da ist.",
+    "yourEmail": "Ihre E-Mail",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
   },
   "ob": {
     "step": "SCHRITT",

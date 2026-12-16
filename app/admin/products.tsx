@@ -10,6 +10,9 @@ type Product = {
   category: string;
   image: string;
   images?: string[];
+  price_chf?: number | null;
+  in_stock?: boolean;
+  waiting_emails?: number;
 };
 
 export default function AdminProducts() {
@@ -26,6 +29,7 @@ export default function AdminProducts() {
         category: "mats",
         images: [],
         colors: [],
+        in_stock: true,
       }}
       fields={[
         { key: "name", label: "Name", type: "multilingual", placeholder: "Product name" },
@@ -44,7 +48,16 @@ export default function AdminProducts() {
             { value: "apparel", label: "Apparel" },
           ],
         },
-        { key: "images", label: "Product Images", type: "gallery", hint: "Upload or paste any number of images — the first one is the main photo shown in the shop." },
+        {
+          key: "in_stock",
+          label: "Stock",
+          type: "toggle",
+          onLabel: "In stock",
+          offLabel: "Out of stock",
+          hint: "Out of stock: members can't buy it but can leave their email. Switching back to In stock emails everyone who is waiting.",
+        },
+        { key: "image", label: "Shop list photo", type: "media", hint: "The picture shown in the Shop list, before someone opens the product. A close-up of the product works best." },
+        { key: "images", label: "Product page photos", type: "gallery", hint: "The photos shown when someone opens the product — swipe through as many as you like. If empty, the Shop list photo is used." },
         { key: "colors", label: "Color Swatches", type: "list", hint: "One hex color per line, e.g. #1C1B1A" },
       ]}
       columns={[
@@ -58,7 +71,24 @@ export default function AdminProducts() {
         { key: "images", label: "Photos", width: 80, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.sub }}>{r.images?.length ?? (r.image ? 1 : 0)}</Text> },
         { key: "name", label: "Name", render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.text }}>{r.name?.en || "—"}</Text> },
         { key: "category", label: "Category", width: 130, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, color: colors.text, textTransform: "capitalize" }}>{r.category}</Text> },
-        { key: "price", label: "Price", width: 100, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, fontWeight: "600", color: colors.text }}>€{r.price.toFixed(2)}</Text> },
+        { key: "price", label: "Price", width: 110, render: (r) => <Text style={{ fontFamily: font.family, fontSize: 13, fontWeight: "600", color: colors.text }}>{r.price_chf ? `CHF ${r.price_chf.toFixed(2)}` : `€${r.price.toFixed(2)}`}</Text> },
+        {
+          key: "in_stock",
+          label: "Stock",
+          width: 170,
+          render: (r) => (
+            <View>
+              <Text style={{ fontFamily: font.family, fontSize: 13, fontWeight: "600", color: r.in_stock === false ? colors.primary : colors.text }}>
+                {r.in_stock === false ? "Out of stock" : "In stock"}
+              </Text>
+              {r.waiting_emails ? (
+                <Text style={{ fontFamily: font.family, fontSize: 12, color: colors.sub }}>
+                  {r.waiting_emails} waiting for an email
+                </Text>
+              ) : null}
+            </View>
+          ),
+        },
       ]}
     />
   );

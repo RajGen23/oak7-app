@@ -381,7 +381,13 @@
     "promoFreeForever": "Acceso gratuito para siempre 🎁",
     "morning": "Flow Matinal",
     "morningFlowIntro": "Flows suaves para despertar tu cuerpo y empezar el día con calma.",
-    "noMorningYet": "Las sesiones de Flow Matinal llegarán pronto."
+    "noMorningYet": "Las sesiones de Flow Matinal llegarán pronto.",
+    "outOfStock": "Agotado",
+    "notifyMe": "Avísame",
+    "notifyIntro": "Este artículo está agotado por el momento. Deja tu email y te avisaremos en cuanto vuelva.",
+    "notifySaved": "Listo — escribiremos a {email} cuando vuelva.",
+    "yourEmail": "Tu email",
+    "invalidEmail": "Introduce un email válido"
   },
   "ob": {
     "step": "Paso",

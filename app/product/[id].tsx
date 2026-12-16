@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -21,23 +21,32 @@ type Product = {
   image: string;
   images?: string[];
   colors: string[];
+  in_stock?: boolean;
 };
 
-const HERO_HEIGHT = 320;
 
 export default function ProductDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { t, pick } = useI18n();
-  const currency = useAuth().user?.currency ?? "USD";
+  const { t, pick, lang } = useI18n();
+  const user = useAuth().user;
+  const currency = user?.currency ?? "USD";
+  const heroH = Math.min(width, 520);
+  const [email, setEmail] = useState(user?.email ?? "");
+  const [notified, setNotified] = useState<string | null>(null);
   const { showToast } = useToast();
   const [product, setProduct] = useState<Product | null>(null);
   const [color, setColor] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const [slide, setSlide] = useState(0);
+
+  // the member's own email is filled in once their account has loaded
+  useEffect(() => {
+    if (user?.email && !email) setEmail(user.email);
+  }, [user?.email]);
 
   useEffect(() => {
     get(`/products/${id}`)
@@ -62,6 +71,24 @@ export default function ProductDetail() {
     }
   };
 
+  const notifyMe = async () => {
+    if (!product) return;
+    const e = email.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)) {
+      showToast(t("invalidEmail"), "error");
+      return;
+    }
+    setBusy(true);
+    try {
+      await post(`/products/${product.id}/notify`, { email: e, lang });
+      setNotified(e);
+    } catch {
+      showToast(t("errorGeneric"), "error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (!product) {
     return (
       <View style={[styles.container, styles.center]}>
@@ -71,9 +98,10 @@ export default function ProductDetail() {
   }
 
   const gallery = (product.images?.length ? product.images : [product.image]).filter(Boolean);
+  const outOfStock = product.in_stock === false;
 
   return (
-    <View style={styles.container} testID="product-detail-screen">      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined} testID="product-detail-screen">      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
         <View>
           {gallery.length > 1 ? (
             <>
@@ -85,7 +113,7 @@ export default function ProductDetail() {
                 testID="product-gallery"
               >
                 {gallery.map((uri, i) => (
-                  <Image key={`${uri}-${i}`} source={{ uri }} style={{ width, height: HERO_HEIGHT }} contentFit="cover" />
+                  <Image key={`${uri}-${i}`} source={{ uri }} style={{ width, height: heroH }} contentFit="cover" />
                 ))}
               </ScrollView>
               <View style={styles.dots}>
@@ -95,7 +123,7 @@ export default function ProductDetail() {
               </View>
             </>
           ) : (
-            <Image source={{ uri: gallery[0] }} style={styles.hero} contentFit="cover" />
+            <Image source={{ uri: gallery[0] }} style={[styles.hero, { height: heroH }]} contentFit="cover" />
           )}
           <View style={[styles.heroRow, { top: insets.top + 8 }]}>
             <Pressable testID="product-back-btn" style={styles.roundBtn} onPress={() => router.back()} hitSlop={8}>
@@ -109,10 +137,46 @@ export default function ProductDetail() {
         <View style={{ padding: 20 }}>
           <Text style={styles.name} testID="product-name">{pick(product.name)}</Text>
           <Text style={styles.subtitle}>{pick(product.subtitle)}</Text>
-          <Text style={styles.price} testID="product-price">{formatMoney(priceIn(product, currency), currency)}</Text>
+          <View style={styles.priceRow}>
+            <Text style={styles.price} testID="product-price">{formatMoney(priceIn(product, currency), currency)}</Text>
+            {outOfStock && (
+              <View style={styles.stockPill} testID="product-out-of-stock">
+                <Text style={styles.stockPillText}>{t("outOfStock")}</Text>
+              </View>
+            )}
+          </View>
           <Text style={styles.desc}>{pick(product.description)}</Text>
 
-          <Text style={styles.label}>{t("color")}</Text>
+          {outOfStock ? (
+            <View style={styles.notifyBox} testID="notify-box">
+              {notified ? (
+                <View style={styles.notifyDone}>
+                  <Feather name="check-circle" size={18} color={colors.primary} />
+                  <Text style={styles.notifyDoneText}>{t("notifySaved").replace("{email}", notified)}</Text>
+                </View>
+              ) : (
+                <>
+                  <Text style={styles.notifyIntro}>{t("notifyIntro")}</Text>
+                  <TextInput
+                    testID="notify-email-input"
+                    style={styles.emailInput}
+                    value={email}
+                    onChangeText={setEmail}
+                    placeholder={t("yourEmail")}
+                    placeholderTextColor={colors.muted}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    autoComplete="email"
+                    returnKeyType="send"
+                    onSubmitEditing={notifyMe}
+                  />
+                </>
+              )}
+            </View>
+          ) : (
+          <>
+          {product.colors?.length > 0 && <Text style={styles.label}>{t("color")}</Text>}
           <View style={styles.swatchRow}>
             {product.colors.map((c) => (
               <Pressable
@@ -136,10 +200,31 @@ export default function ProductDetail() {
               <Feather name="plus" size={16} color={colors.text} />
             </Pressable>
           </View>
+          </>
+          )}
         </View>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + 16 }]}>
+        {outOfStock ? (
+          notified ? null : (
+            <Pressable
+              testID="notify-me-button"
+              style={({ pressed }) => [styles.addBtn, pressed && { opacity: 0.85 }]}
+              onPress={notifyMe}
+              disabled={busy}
+            >
+              {busy ? (
+                <ActivityIndicator color="#FFF" />
+              ) : (
+                <View style={styles.btnInner}>
+                  <Feather name="bell" size={16} color="#FFF" />
+                  <Text style={styles.addBtnText}>{t("notifyMe")}</Text>
+                </View>
+              )}
+            </Pressable>
+          )
+        ) : (
         <Pressable
           testID="add-to-cart-button"
           style={({ pressed }) => [styles.addBtn, pressed && { opacity: 0.85 }]}
@@ -148,15 +233,16 @@ export default function ProductDetail() {
         >
           {busy ? <ActivityIndicator color="#FFF" /> : <Text style={styles.addBtnText}>{t("addToCart")}</Text>}
         </Pressable>
+        )}
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = themedStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surface },
   center: { alignItems: "center", justifyContent: "center" },
-  hero: { width: "100%", height: HERO_HEIGHT },
+  hero: { width: "100%" },
   dots: { position: "absolute", bottom: 12, left: 0, right: 0, flexDirection: "row", justifyContent: "center", gap: 6 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "rgba(255,255,255,0.6)" },
   dotActive: { backgroundColor: "#FFF", width: 18 },
@@ -171,7 +257,16 @@ const styles = themedStyles((colors) => ({
   },
   name: { fontFamily: font.family, fontSize: 24, fontWeight: "700", color: colors.text },
   subtitle: { fontFamily: font.family, fontSize: 14, color: colors.sub, marginTop: 4 },
-  price: { fontFamily: font.family, fontSize: 22, fontWeight: "700", color: colors.text, marginTop: 12 },
+  price: { fontFamily: font.family, fontSize: 22, fontWeight: "700", color: colors.text },
+  priceRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 12 },
+  stockPill: { backgroundColor: colors.chip, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
+  stockPillText: { fontFamily: font.family, fontSize: 12, fontWeight: "700", color: colors.sub },
+  notifyBox: { marginTop: 22, backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: 16, gap: 12 },
+  notifyIntro: { fontFamily: font.family, fontSize: 14, color: colors.text, lineHeight: 21 },
+  emailInput: { fontFamily: font.family, fontSize: 16, color: colors.text, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: radius.md, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: colors.surface },
+  notifyDone: { flexDirection: "row", alignItems: "center", gap: 10 },
+  notifyDoneText: { flex: 1, fontFamily: font.family, fontSize: 14, color: colors.text, lineHeight: 21 },
+  btnInner: { flexDirection: "row", alignItems: "center", gap: 8 },
   desc: { fontFamily: font.family, fontSize: 14, color: colors.sub, marginTop: 10, lineHeight: 21 },
   label: { fontFamily: font.family, fontSize: 15, fontWeight: "600", color: colors.text, marginTop: 22, marginBottom: 10 },
   swatchRow: { flexDirection: "row", gap: 12 },

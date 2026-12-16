@@ -381,7 +381,13 @@
     "promoFreeForever": "Akses falas përgjithmonë 🎁",
     "morning": "Rrjedha e Mëngjesit",
     "morningFlowIntro": "Rrjedha të buta për të zgjuar trupin dhe për ta nisur ditën me qetësi.",
-    "noMorningYet": "Seancat e Rrjedhës së Mëngjesit vijnë së shpejti."
+    "noMorningYet": "Seancat e Rrjedhës së Mëngjesit vijnë së shpejti.",
+    "outOfStock": "Jashtë stokut",
+    "notifyMe": "Më njoftoni",
+    "notifyIntro": "Ky artikull është jashtë stokut për momentin. Lini email-in tuaj dhe do t'ju njoftojmë sapo të kthehet.",
+    "notifySaved": "U krye — do t'i shkruajmë {email} sapo të kthehet.",
+    "yourEmail": "Email-i juaj",
+    "invalidEmail": "Ju lutem shkruani një adresë email të vlefshme"
   },
   "ob": {
     "step": "Hapi",

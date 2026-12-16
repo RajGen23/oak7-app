@@ -381,7 +381,13 @@
     "promoFreeForever": "Voor altijd gratis toegang 🎁",
     "morning": "Ochtendflow",
     "morningFlowIntro": "Zachte flows om je lichaam wakker te maken en rustig aan de dag te beginnen.",
-    "noMorningYet": "Ochtendflow-sessies komen binnenkort."
+    "noMorningYet": "Ochtendflow-sessies komen binnenkort.",
+    "outOfStock": "Uitverkocht",
+    "notifyMe": "Laat het me weten",
+    "notifyIntro": "Dit artikel is momenteel uitverkocht. Laat je e-mail achter en we laten het je weten zodra het terug is.",
+    "notifySaved": "Gelukt — we mailen {email} zodra het terug is.",
+    "yourEmail": "Je e-mail",
+    "invalidEmail": "Vul een geldig e-mailadres in"
   },
   "ob": {
     "step": "Stap",

@@ -381,7 +381,13 @@
     "promoFreeForever": "Accès gratuit à vie 🎁",
     "morning": "Flow du Matin",
     "morningFlowIntro": "Des flows doux pour réveiller ton corps et commencer la journée sereinement.",
-    "noMorningYet": "Les séances Flow du Matin arrivent bientôt."
+    "noMorningYet": "Les séances Flow du Matin arrivent bientôt.",
+    "outOfStock": "En rupture de stock",
+    "notifyMe": "Me prévenir",
+    "notifyIntro": "Cet article est en rupture de stock pour le moment. Laissez votre e-mail et nous vous préviendrons dès son retour.",
+    "notifySaved": "C'est noté — nous écrirons à {email} dès son retour.",
+    "yourEmail": "Votre e-mail",
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide"
   },
   "ob": {
     "step": "Étape",

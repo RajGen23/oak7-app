@@ -12,7 +12,8 @@ export type FieldDef =
   | { key: string; label: string; type: "media"; hint?: string }
   | { key: string; label: string; type: "video"; hint?: string }
   | { key: string; label: string; type: "gallery"; hint?: string }
-  | { key: string; label: string; type: "list"; hint?: string };
+  | { key: string; label: string; type: "list"; hint?: string }
+  | { key: string; label: string; type: "toggle"; onLabel: string; offLabel: string; hint?: string };
 
 type Props = {
   fields: FieldDef[];
@@ -47,6 +48,33 @@ export function FormFields({ fields, values, onChange }: Props) {
                   </View>
                 ))}
               </View>
+            </View>
+          );
+        }
+        if (f.type === "toggle") {
+          const on = values[f.key] !== false;
+          return (
+            <View key={f.key} style={styles.row}>
+              <Text style={styles.label}>{f.label}</Text>
+              <View style={styles.selectRow}>
+                {[
+                  { v: true, label: f.onLabel },
+                  { v: false, label: f.offLabel },
+                ].map((opt) => {
+                  const active = on === opt.v;
+                  return (
+                    <Pressable
+                      key={String(opt.v)}
+                      testID={`toggle-${f.key}-${opt.v ? "on" : "off"}`}
+                      onPress={() => onChange(f.key, opt.v)}
+                      style={[styles.chip, active && styles.chipActive]}
+                    >
+                      <Text style={[styles.chipText, active && { color: colors.onPrimary, fontWeight: "700" }]}>{opt.label}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              {f.hint ? <Text style={styles.hintText}>{f.hint}</Text> : null}
             </View>
           );
         }
@@ -143,6 +171,7 @@ export function FormFields({ fields, values, onChange }: Props) {
 }
 
 const styles = themedStyles((colors) => ({
+  hintText: { fontFamily: font.family, fontSize: 12, color: colors.sub, marginTop: 8, lineHeight: 17 },
   form: { gap: 16 },
   row: { marginBottom: 12 },
   label: { fontFamily: font.family, fontSize: 12, fontWeight: "700", color: colors.sub, marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.5 },

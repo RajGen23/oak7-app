@@ -19,6 +19,7 @@ type Product = {
   prices?: Record<string, number>;
   image: string;
   category: string;
+  in_stock?: boolean;
 };
 
 const CATS = ["all", "mats", "accessories", "apparel"];
@@ -121,10 +122,23 @@ export default function Shop() {
                 <Text style={styles.cardTitle} numberOfLines={1}>{pick(item.name)}</Text>
                 <Text style={styles.cardSub} numberOfLines={1}>{pick(item.subtitle)}</Text>
                 <Text style={styles.cardPrice}>{formatMoney(priceIn(item, currency), currency)}</Text>
+                {item.in_stock === false && <Text style={styles.cardStock}>{t("outOfStock")}</Text>}
               </View>
-              <Pressable testID={`quick-add-${item.id}`} style={styles.addBtn} onPress={() => quickAdd(item)} hitSlop={8}>
-                <Feather name="shopping-cart" size={16} color={colors.text} />
-              </Pressable>
+              {item.in_stock === false ? (
+                <Pressable
+                  testID={`notify-${item.id}`}
+                  style={styles.addBtn}
+                  onPress={() => router.push(`/product/${item.id}`)}
+                  hitSlop={8}
+                  accessibilityLabel={t("notifyMe")}
+                >
+                  <Feather name="bell" size={16} color={colors.text} />
+                </Pressable>
+              ) : (
+                <Pressable testID={`quick-add-${item.id}`} style={styles.addBtn} onPress={() => quickAdd(item)} hitSlop={8}>
+                  <Feather name="shopping-cart" size={16} color={colors.text} />
+                </Pressable>
+              )}
             </Pressable>
           )}
         />
@@ -206,6 +220,7 @@ const styles = themedStyles((colors) => ({
   cardTitle: { fontFamily: font.family, fontSize: 15, fontWeight: "600", color: colors.text },
   cardSub: { fontFamily: font.family, fontSize: 12, color: colors.sub, marginTop: 2 },
   cardPrice: { fontFamily: font.family, fontSize: 14, fontWeight: "700", color: colors.text, marginTop: 6 },
+  cardStock: { fontFamily: font.family, fontSize: 12, fontWeight: "600", color: colors.primary, marginTop: 3 },
   addBtn: {
     width: 38,
     height: 38,

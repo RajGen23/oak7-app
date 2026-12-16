@@ -381,7 +381,13 @@
     "promoFreeForever": "Free access forever 🎁",
     "morning": "Morning Flow",
     "morningFlowIntro": "Gentle flows to wake up your body and start the day calm.",
-    "noMorningYet": "Morning Flow sessions are coming soon."
+    "noMorningYet": "Morning Flow sessions are coming soon.",
+    "outOfStock": "Out of stock",
+    "notifyMe": "Notify me",
+    "notifyIntro": "This item is out of stock for the moment. Leave your email and we'll let you know as soon as it's back.",
+    "notifySaved": "Done — we'll email {email} when it's back.",
+    "yourEmail": "Your email",
+    "invalidEmail": "Please enter a valid email address"
   },
   "ob": {
     "step": "Step",
